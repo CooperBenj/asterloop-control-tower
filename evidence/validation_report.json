@@ -1,0 +1,93 @@
+{
+  "component_checks": [
+    {
+      "passed": true,
+      "test": "UTC_roundtrip"
+    },
+    {
+      "passed": true,
+      "test": "canonical_hash_order"
+    },
+    {
+      "passed": true,
+      "test": "identifier_injection_rejected"
+    },
+    {
+      "passed": true,
+      "test": "nonintegral_source_revision_rejected"
+    },
+    {
+      "passed": true,
+      "test": "bounded_export_shards"
+    },
+    {
+      "passed": true,
+      "test": "CSV_formula_text_rejected"
+    },
+    {
+      "passed": true,
+      "test": "negative_numeric_values_preserved"
+    },
+    {
+      "passed": true,
+      "test": "artifact_readback"
+    },
+    {
+      "passed": true,
+      "test": "tampered_artifact_rejected"
+    },
+    {
+      "passed": true,
+      "test": "first_payload_is_upsert"
+    },
+    {
+      "passed": true,
+      "test": "unchanged_payload_suppressed"
+    },
+    {
+      "passed": true,
+      "test": "changed_payload_resent"
+    },
+    {
+      "passed": true,
+      "test": "reverted_payload_resent"
+    },
+    {
+      "passed": true,
+      "test": "reversion_increments_sequence"
+    },
+    {
+      "passed": true,
+      "test": "disappearing_payload_tombstone"
+    },
+    {
+      "passed": true,
+      "test": "tombstone_not_repeated"
+    },
+    {
+      "passed": true,
+      "test": "reappearing_payload_resent"
+    },
+    {
+      "passed": true,
+      "test": "full_pipeline_replay_no_duplicate_application_changes"
+    }
+  ],
+  "downstream_application_acknowledgment_exercised": false,
+  "live_warehouse_connections_exercised": false,
+  "optional_parquet_exercised": false,
+  "recovery": {
+    "passed": true,
+    "recovered_releases": 1,
+    "test": "crash_after_prepare_recovery"
+  },
+  "versions": {
+    "filelock": "4.5.1",
+    "nbclient": "0.11.0",
+    "nbformat": "5.11.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "threadpoolctl": "3.7.0"
+  }
+}

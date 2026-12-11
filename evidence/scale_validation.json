@@ -1,0 +1,102 @@
+{
+  "what_this_is": "Re-run of Asterloop_Transport_Control_Tower.ipynb with only one parameter changed: synthetic_movements 24,000 -> 110,000. Local, synthetic, single node. Not a distributed-compute benchmark.",
+  "run_date": "2026-12-11",
+  "environment": {
+    "python": "3.13.18",
+    "cpu_cores": 2,
+    "os": "Linux sandbox, no GPU",
+    "packages": {
+      "filelock": "4.5.1",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.1",
+      "threadpoolctl": "3.7.0"
+    }
+  },
+  "parameter_changed": {
+    "synthetic_movements": 110000
+  },
+  "fixture_row_counts": {
+    "events": 1102982,
+    "outages": 26,
+    "policies": 2,
+    "segments": 384750,
+    "terminals": 3,
+    "vehicles": 480
+  },
+  "first_run": {
+    "counts": {
+      "segment_rows": 384750,
+      "quarantined_segments": 778,
+      "accepted_segments": 383972,
+      "movement_rows": 109781,
+      "operational_movements": 5001,
+      "desired_target_rows": 5035,
+      "application_upserts": 5035,
+      "application_removals": 0,
+      "unchanged_target_rows": 0
+    },
+    "quality_checks_passed": 35,
+    "stage_seconds": [
+      {
+        "stage": "initialize_and_recover",
+        "seconds": 4.36
+      },
+      {
+        "stage": "extract_upstream_feeds",
+        "seconds": 23.982
+      },
+      {
+        "stage": "standardize_and_quarantine",
+        "seconds": 8.093
+      },
+      {
+        "stage": "rollup_transport_movements",
+        "seconds": 2.547
+      },
+      {
+        "stage": "train_and_evaluate_advisory_models",
+        "seconds": 0.922
+      },
+      {
+        "stage": "score_and_apply_dispatch_policies",
+        "seconds": 0.276
+      },
+      {
+        "stage": "build_application_change_sets",
+        "seconds": 0.184
+      },
+      {
+        "stage": "publish_and_commit_delivery_state",
+        "seconds": 0.434
+      }
+    ],
+    "wall_clock_seconds_whole_notebook": 66.5
+  },
+  "replay_run_application_changes": {
+    "application_upserts": 0,
+    "application_removals": 0,
+    "unchanged_target_rows": 5035
+  },
+  "advisory_model_holdout": {
+    "selected_model": "histogram_gradient_boosting",
+    "holdout_mae_minutes": 7.7978,
+    "holdout_baseline_mae_minutes": 22.4504,
+    "holdout_pinball_90": 1.6969,
+    "holdout_upper_coverage": 0.902,
+    "training_rows": 22982,
+    "validation_rows": 3566,
+    "holdout_rows": 2980
+  },
+  "safeguard_checks": {
+    "component_plus_recovery_passed": 19,
+    "crash_after_prepare_recovery": true
+  },
+  "not_tested": [
+    "live Snowflake connection",
+    "downstream application acknowledgment",
+    "shared/network filesystem behavior"
+  ]
+}
