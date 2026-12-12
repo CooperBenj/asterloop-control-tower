@@ -1,7 +1,6 @@
 # Architecture
 
-The system as built. One notebook, six feeds from three stores, two local SQLite
-databases for state, and a release directory per run.
+One notebook, six feeds from three stores, two SQLite files for state, one release folder per run.
 
 ## Flow
 
@@ -18,14 +17,11 @@ databases for state, and a release directory per run.
 | `build_application_change_sets` | Per-destination payloads and hashes; UPSERT and REMOVE against the ledger |
 | `publish_and_commit_delivery_state` | Files, manifest, atomic rename, ledger commit, readiness marker |
 
-The run is wrapped in a workspace file lock and a stage journal. A failed stage logs
-`stage_failed`, the job logs `job_failed`, and the error is raised; nothing downstream runs.
+A lock and a stage log wrap the run. If a stage fails it logs it, raises, and stops.
 
 ## Sources
 
-Three independent stores, six feeds. In synthetic mode these are local SQLite files; in
-warehouse mode they are three separately configured Snowflake profiles reading fixed,
-validated object names.
+Three stores, six feeds. Synthetic mode uses local SQLite files. Warehouse mode uses three Snowflake profiles reading fixed object names.
 
 | Store | Feeds | Read as |
 |---|---|---|
@@ -33,9 +29,7 @@ validated object names.
 | `motion` | `events` | Incremental by ingestion time, 72-hour replay overlap |
 | `assets` | `vehicles`, `outages` | Bounded snapshot |
 
-Every feed has an explicit row grain, identity key and cursor field (see
-[DATA_DICTIONARY.md](./DATA_DICTIONARY.md)). Exact duplicate deliveries are harmless. Different
-content at an identical key and version stops the job.
+Each feed has a defined row, key and cursor ([DATA_DICTIONARY.md](./DATA_DICTIONARY.md)). Duplicate rows are fine. Same key and version with different content stops the job.
 
 ## State
 
@@ -79,10 +73,6 @@ Environment: `ASTERLOOP_WORKSPACE` sets the workspace. Warehouse mode additional
 `ASTERLOOP_MOTION_`, `ASTERLOOP_ASSETS_`), an account, user, warehouse, role and private key
 file. Credentials are key-pair; no cell takes a password.
 
-## Deployment boundary
+## Running it for real
 
-The notebook is the orchestrator. A scheduler can run it with `nbclient` or a managed
-notebook job. The SQLite backend is single node and single writer, so at large volumes the
-same contracts and SQL stages belong in the upstream warehouse or an approved distributed
-engine, benchmarked separately. Cloud object stores need their own immutable-object commit
-protocol; the local atomic rename does not transfer.
+A scheduler could run the notebook with `nbclient`. None is set up. SQLite is one machine and one writer, so real volume means moving the SQL into a warehouse and benchmarking it there. Cloud storage needs its own commit step, since a local rename does not carry over.

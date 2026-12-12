@@ -1,7 +1,5 @@
 # Contributing
 
-Local setup, the checks worth running, and how the evidence files were produced.
-
 ## Setup
 
 Python 3.12 or newer.
@@ -38,8 +36,7 @@ new, before changing `synthetic_movements`, `random_seed` or `snapshot_utc`.
 
 ## The drills
 
-Three one-parameter or one-flag changes show the controls working. Each was run on
-2026-12-11.
+Three small changes that break things on purpose. All run December 11, 2026.
 
 | Drill | Change | Expected result |
 |---|---|---|
@@ -49,17 +46,13 @@ Three one-parameter or one-flag changes show the controls working. Each was run 
 
 The notebook's own tamper test (`tampered_artifact_rejected`) covers manifest verification.
 
-## Regenerating the evidence
+## Evidence files
 
-`evidence/validation_report.json` is the notebook's own safeguard output from a default run
-(component checks, recovery result, package versions, and what was not exercised).
-`evidence/scale_validation.json` comes from the same notebook with `synthetic_movements`
-set to 110,000 and a fresh workspace. Nothing else was changed. Re-generate both after
-changing a contract, a rule or a package version, and keep the "not tested" list honest.
+`validation_report.json` is from a default run. `scale_validation.json` is the same with `synthetic_movements` at 110,000 in a new workspace. Redo both after changing a rule, contract or package version.
 
-## Style
+## House rules
 
-- A new rule becomes a gate or a component check, or it is documented as untested.
-- Keep fixtures synthetic. No real names, identifiers, hosts or credentials, and none in the examples.
-- The notebook stays one file in the order the data moves.
-- Record a decision, including a reversed one, in [DECISIONS.md](./DECISIONS.md).
+- New rule, new test. Or write down that it's untested.
+- Fake data only. No real names, hosts or credentials.
+- One notebook, in the order the data moves.
+- Log decisions in [DECISIONS.md](./DECISIONS.md).

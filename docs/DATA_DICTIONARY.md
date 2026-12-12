@@ -1,7 +1,6 @@
-# Data Dictionary
+# Data
 
-Everything here is synthetic. Timestamps are UTC; clocks are stored as epoch seconds
-(`*_utc_s`).
+All fake. Times are UTC, stored as epoch seconds (`*_utc_s`).
 
 ## Source feeds
 
