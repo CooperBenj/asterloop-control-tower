@@ -1,4 +1,4 @@
-# Notebook runtime workspace: ~200 MB of generated SQLite files and releases
+pipeline_data/
 asterloop_runtime/
 .ipynb_checkpoints/
 __pycache__/

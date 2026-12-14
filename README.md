@@ -1,40 +1,33 @@
-# Asterloop Control Tower
+# Asterloop pipeline
 
-One notebook that runs the data pipeline for a made-up bus and freight company.
+Small ETL demo in one notebook. Fake bus and truck trip data goes through ingest, validation, a SQL transform and an incremental load. Each cell prints what it did.
 
-It pulls timetable, telemetry and fleet data from three sources, cleans it in SQL, quarantines bad records, works out delay risk, and writes files that only contain what changed. Run all cells. No credentials or network needed.
+Fake company, fake data. Built with AI help.
 
-The company, data and rules are all invented. Built with AI assistance (ChatGPT).
+## Steps
 
-## Flow
-
-`params -> extract -> SQL cleanup -> joins -> rules -> rollup -> delay model -> output files -> publish`
+| Cell | What it does | Cloud version |
+|---|---|---|
+| 1. Setup | folders, fresh start | Key Vault, Data Lake |
+| 2. Fake sources | drops 3 messy files (CSV, CSV, JSON) | upstream systems |
+| 3. Ingest | reads raw files as-is | Data Factory copy |
+| 4. Validate | dedupes, quarantines bad rows with a reason | Databricks / dbt tests |
+| 5. Transform | SQL joins, delay, status | Databricks SQL / Synapse |
+| 6. Load | upsert, only new or changed rows | MERGE into Delta |
+| 7. Output | route summary + CSV export | Power BI |
 
 ## Run it
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-jupyter execute Asterloop_Transport_Control_Tower.ipynb
+jupyter execute asterloop_pipeline.ipynb
 ```
 
-About 15 seconds on 2 cores, about 200 MB written to `./asterloop_runtime/`.
+Or open it in VS Code and Run All. Takes a few seconds and writes to `./pipeline_data/`.
 
-## Last checked, December 11, 2026
+## Not covered
 
-- 24,000 movements, 83,980 segment revisions, 240,600 event rows. 35 quality gates pass.
-- First run sends 1,173 app updates. Running it again sends 0.
-- 19 safety checks pass, including a deliberate crash and recovery.
-- The delay model is off by about 8 minutes, against 22 for the baseline. The data follows a known rule, so this shows the method works, not that it would in real life.
-- 110,000 movements run in about a minute (`evidence/scale_validation.json`).
-
-## What it can't do
-
-- The Snowflake reader has never touched a real account. SQLite stands in.
-- One machine, one writer.
-- Publishing only covers a local filesystem.
-- Nothing confirms that an app actually loaded a file.
-
-## More
-
-[Product](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Decisions](docs/DECISIONS.md) · [Data](docs/DATA_DICTIONARY.md) · [Contributing](docs/CONTRIBUTING.md)
+- Scheduling (Data Factory triggers, Airflow)
+- Real cloud services. Local files and SQLite stand in.
+- Big data. Spark would replace pandas at scale.
