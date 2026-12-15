@@ -23,5 +23,3 @@ Or open it in VS Code or JupyterLab and run all cells. It takes a few seconds an
 Running it twice in a row loads nothing new the second time. Running it the next morning loads only the new day. If a run breaks halfway, what finished stays loaded and the next run picks up from there. There are a few things to try at the end of the notebook.
 
 It's one machine, SQLite and local folders, and nothing is scheduled. The data is random with a few rules on top, so the numbers say something about the pipeline and nothing about real space travel.
-
-Built with AI help.
